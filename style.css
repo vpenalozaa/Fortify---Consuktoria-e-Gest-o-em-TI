@@ -1,0 +1,408 @@
+/* ====================================
+   1. ESTILOS GLOBAIS
+   ==================================== */
+:root {
+    --cor-principal: #00A3E0; /* Azul HP/Tecnologia */
+    --cor-texto: #333333;
+    --cor-fundo-secundaria: #F8F8F8; /* Cinza claro suave */
+    --cor-fundo-branco: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo-branco);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+section {
+    padding: 80px 0;
+}
+
+h2, h3 {
+    color: var(--cor-texto);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 2.5em;
+    text-align: center;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #666;
+    margin-bottom: 50px;
+    font-weight: 300;
+    font-size: 1.1em;
+}
+
+.bg-secundaria {
+    background-color: var(--cor-fundo-secundaria);
+}
+
+/* Botão de Ação Principal */
+.btn-cta {
+    display: inline-block;
+    background-color: var(--cor-principal);
+    color: var(--cor-fundo-branco);
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-cta:hover {
+    background-color: #0087c2; /* Um azul um pouco mais escuro */
+    transform: translateY(-2px);
+}
+
+.btn-cta-small {
+    /* Estilo para o botão de contato no menu */
+    background-color: transparent;
+    color: var(--cor-principal) !important;
+    border: 2px solid var(--cor-principal);
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-cta-small:hover {
+    background-color: var(--cor-principal);
+    color: var(--cor-fundo-branco) !important;
+}
+
+
+/* ====================================
+   2. HEADER E NAVEGAÇÃO
+   ==================================== */
+.header {
+    background-color: var(--cor-fundo-branco);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--cor-principal);
+    text-decoration: none;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav ul li {
+    margin-left: 25px;
+}
+
+.nav ul li a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav ul li a:hover {
+    color: var(--cor-principal);
+}
+
+
+/* style.css */
+
+/* ====================================
+   3. HERO SECTION
+   ==================================== */
+#home {
+    /* 1. Nova Imagem de Fundo */
+    /* *** CERTIFIQUE-SE DE TROCAR O NOME DO ARQUIVO DENTRO DE url('') *** */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), /* Overlay mais forte para legibilidade */
+                url('hero-section.png') no-repeat center center;
+    background-size: cover; /* A imagem cobre todo o espaço */
+    background-attachment: fixed; /* Efeito Parallax */
+    
+    padding: 150px 0 100px;
+    text-align: center;
+}
+
+#home h1 {
+    font-size: 3.5em;
+    color: var(--cor-fundo-branco); /* Título em BRANCO */
+    margin-bottom: 15px;
+    line-height: 1.2;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.5); /* Sombra para destaque no fundo escuro */
+}
+
+#home p {
+    font-size: 1.3em;
+    margin-bottom: 40px;
+    color: #DDDDDD; /* Texto claro */
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+/* ====================================
+   4. SEÇÃO DE SERVIÇOS/SOLUÇÕES
+   ==================================== */
+#servicos {
+    background-color: var(--cor-fundo-branco);
+}
+
+.grid-servicos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    justify-content: center; /* Centraliza o grid */
+}
+
+/* Regra específica para o layout de 5 itens (3-2) */
+.grid-5-items {
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas na primeira linha */
+    max-width: 950px; /* Limita a largura para que o layout 3x2 pareça mais centralizado */
+    margin: 0 auto;
+}
+
+/* Centraliza o último card quando há 5 items (3 na primeira, 2 na segunda) */
+.grid-5-items .glpi-card {
+    /* Ocupa a segunda posição da última linha para centralizar visualmente */
+    grid-column: 2 / span 1; 
+    /* Isso funciona melhor se a linha de cima tiver 3, e a de baixo 2. */
+    /* Se a de baixo tiver só 1, precisaria de outro ajuste, mas com 2, fica bom */
+}
+
+
+.card-servico {
+    background-color: var(--cor-fundo-secundaria);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-servico.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-servico:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-servico i {
+    color: var(--cor-principal);
+    font-size: 3em;
+    margin-bottom: 15px;
+}
+
+.card-servico h3 {
+    font-size: 1.4em;
+    color: var(--cor-texto);
+    margin-bottom: 10px;
+}
+
+.card-servico p {
+    color: #555;
+    font-weight: 300;
+}
+
+
+/* ====================================
+   5. SEÇÃO DE EXPERTISE (Sobre Nós)
+   ==================================== */
+#expertise {
+    text-align: center;
+    /* Imagem de Fundo para Expertise */
+    background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), /* Overlay BRANCO suave para legibilidade do texto escuro */
+                url('background-expertise.jpg.png') no-repeat center center; /* IMAGEM DE FUNDO AQUI */
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.pilar {
+    padding: 30px;
+    background-color: var(--cor-fundo-branco);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pilar.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pilar i {
+    color: var(--cor-principal);
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.pilar h4 {
+    color: var(--cor-principal);
+}
+
+
+/* ====================================
+   6. SEÇÃO CONTATO
+   ==================================== */
+#contato {
+    /* Esta seção agora tem a classe bg-secundaria no HTML */
+    /* background-color: var(--cor-fundo-branco); (Removida daqui, agora vem da classe) */
+    text-align: center;
+}
+
+.contato-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.contato-form input,
+.contato-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.contato-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+
+/* ====================================
+   7. FOOTER
+   ==================================== */
+.footer {
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo-branco);
+    padding: 40px 0;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.footer a {
+    color: var(--cor-principal);
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.footer p {
+    margin-top: 15px;
+}
+
+/* ====================================
+   8. MEDIA QUERIES
+   ==================================== */
+@media (max-width: 992px) { /* Ajustei para 992px, que é um bom ponto para mudar de 3 para 2 colunas */
+    .grid-5-items {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas em telas médias */
+        max-width: 700px; /* Ajusta a largura */
+    }
+    .grid-5-items .glpi-card {
+        grid-column: span 2; /* Ocupa as duas colunas para centralizar */
+    }
+}
+
+@media (max-width: 768px) {
+    #home h1 {
+        font-size: 2.5em;
+    }
+    .nav ul {
+        display: none;
+    }
+    .pilares-grid {
+        grid-template-columns: 1fr;
+    }
+    .grid-5-items {
+        grid-template-columns: 1fr; /* 1 coluna em telas pequenas */
+        max-width: 400px;
+    }
+    .grid-5-items .glpi-card {
+        grid-column: span 1; /* Volta a ocupar 1 coluna */
+    }
+}
+/* ====================================
+   9. BOTÃO WHATSAPP FLUTUANTE
+   ==================================== */
+.whatsapp-float {
+    position: fixed; /* Fixa o elemento na tela */
+    width: 60px;
+    height: 60px;
+    bottom: 40px; /* Distância do fundo */
+    right: 40px; /* Distância da direita */
+    background-color: #25d366; /* Cor verde do WhatsApp */
+    color: #FFF;
+    border-radius: 50px; /* Torna o botão redondo */
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3); /* Sombra para destacá-lo */
+    z-index: 1000; /* Garante que fique acima de outros elementos */
+    display: flex; /* Para centralizar o ícone */
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease-in-out; /* Animação ao passar o mouse */
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1); /* Aumenta um pouco ao passar o mouse */
+}
+
+/* Media Query para ajustar em telas menores */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 25px;
+    }
+}
+
